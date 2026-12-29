@@ -1,0 +1,19 @@
+name: Daily tip
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 02:30 UTC = 8:00 AM IST
+  workflow_dispatch:       # adds a manual "Run" button
+
+jobs:
+  tip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install google-genai
+      - run: python daily_tip.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
