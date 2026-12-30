@@ -24,5 +24,3 @@ jobs:
       - run: gh issue create --title "Tip for $(date +%F)" --body-file tip.md --assignee "${{ github.repository_owner }}"
         env:
           GH_TOKEN: ${{ github.token }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
