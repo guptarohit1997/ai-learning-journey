@@ -5,6 +5,10 @@ on:
     - cron: "30 2 * * *"   # 02:30 UTC = 8:00 AM IST
   workflow_dispatch:       # adds a manual "Run" button
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   tip:
     runs-on: ubuntu-latest
@@ -14,6 +18,11 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install google-genai
-      - run: python daily_tip.py
+      - run: python daily_tip.py > tip.md
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: gh issue create --title "Tip for $(date +%F)" --body-file tip.md --assignee "${{ github.repository_owner }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
